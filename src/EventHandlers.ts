@@ -1,10 +1,12 @@
 /*
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
-import { UniswapV3Factory, Pool } from "generated";
+import { indexer, UniswapV3Factory, Pool } from "envio";
 import { getTokenDetailsEffect } from "./tokenDetails";
 
-UniswapV3Factory.PoolCreated.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "UniswapV3Factory", event: "PoolCreated" },
+  async ({ event, context }) => {
   const entity: Pool = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     token0_id: event.params.token0,
@@ -54,4 +56,5 @@ UniswapV3Factory.PoolCreated.handler(async ({ event, context }) => {
   } catch (error) {
     context.log.warn("failed token1 with address", error as Error);
   }
-});
+}
+);
