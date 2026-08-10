@@ -22,7 +22,7 @@
     "typescript": "5.2.2"
   },
   "dependencies": {
-    "envio": "3.2.1",
+    "envio": "3.6.1",
     "viem": "2.21.37"
   },
   "type": "module",
