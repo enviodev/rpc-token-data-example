@@ -1,7 +1,7 @@
 /*
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
-import { indexer, UniswapV3Factory, Pool } from "envio";
+import { indexer, Pool } from "envio";
 import { getTokenDetailsEffect } from "./tokenDetails";
 
 indexer.onEvent(

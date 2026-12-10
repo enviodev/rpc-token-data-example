@@ -19,7 +19,6 @@ const metadataSchema = S.schema({
 
 export const getTokenDetailsEffect = createEffect(
   {
-    rateLimit: false,
     name: "getTokenDetails",
     input: {
       contractAddress: S.string,
